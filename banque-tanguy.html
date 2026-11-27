@@ -1,0 +1,61 @@
+const balanceEl = document.getElementById('balance');
+    const tbody = document.getElementById('transactions');
+    const emptyEl = document.getElementById('empty');
+    const form = document.getElementById('transactionForm');
+
+    function afficher() {
+      balanceEl.textContent = formatEUR(solde);
+      tbody.innerHTML = '';
+
+      if (transactions.length === 0) {
+        emptyEl.style.display = 'block';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+
+      transactions.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = 
+          <td>${t.date}</td>
+          <td>${t.label}</td>
+          <td>${t.type === 'credit' ? 'Crédit' : 'Débit'}</td>
+          <td class="${t.type === 'credit' ? 'credit' : 'debit'}">
+            ${t.type === 'credit' ? '+' : '−'} ${formatEUR(t.amount)}
+          </td>
+        ;
+        tbody.appendChild(tr);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const label = document.getElementById('label').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+      const type = document.getElementById('type').value;
+
+      if (!label  !Number.isFinite(amount)  amount <= 0) return;
+
+      if (type === 'debit' && amount > solde) {
+        alert('Solde insuffisant pour ce débit.');
+        return;
+      }
+
+      solde += type === 'credit' ? amount : -amount;
+
+      transactions.unshift({
+        date: new Date().toLocaleDateString('fr-FR'),
+        label,
+        type,
+        amount
+      });
+
+      form.reset();
+      afficher();
+    });
+
+    afficher();
+  </script>
+</body>
+</html>
